@@ -52,17 +52,3 @@ Khi cả 3 cùng đọc chung một hàng đợi `q_chung` (`--shared-queue`), m
 - **Cách sửa (Idempotent Consumer):** Mỗi thông báo gắn một mã duy nhất (`message_id`), chương trình Học phí lưu danh sách `message_id` đã xử lý (trong `data/hoc_phi_state.json`). Khi nhận lại `MSG-001` đã tồn tại, hệ thống in `[BỎ QUA - TRÙNG]`, **giữ nguyên tổng `1,500,000 VND`** và vẫn gửi `ack` để xóa message khỏi hàng đợi.
 
 ![Minh chứng Câu 5b: Bỏ qua thông báo trùng bằng message_id](png/5b.png)
-
----
-
-## Cách chạy nhanh
-
-```powershell
-docker run -d --name rabbit -p 5672:5672 -p 15672:15672 rabbitmq:4-management
-cd D:\pubsub-rabbitmq
-.\.venv\Scripts\python.exe email_service.py
-.\.venv\Scripts\python.exe hoc_phi_service.py
-.\.venv\Scripts\python.exe tkb_service.py
-.\.venv\Scripts\python.exe dang_ky_service.py
-```
-
