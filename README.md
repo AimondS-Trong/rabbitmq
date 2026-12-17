@@ -66,4 +66,3 @@ cd D:\pubsub-rabbitmq
 .\.venv\Scripts\python.exe dang_ky_service.py
 ```
 
-Xem kịch bản chi tiết từng lệnh trong [HUONG_DAN_MINH_CHUNG.md](HUONG_DAN_MINH_CHUNG.md).
